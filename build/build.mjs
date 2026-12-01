@@ -230,7 +230,7 @@ const PHONE_TEL = '+33759359582', PHONE_SHOWN = '+33 7 59 35 95 82';
 const GBP_URL = '';
 const GALLERY_ALT = "Kramer — wordmark de la galerie d'art contemporain, Paris 10e";
 const GALLERY = {
-  '@type': 'ArtGallery', '@id': GALLERY_ID, name: 'Kramer', url: `${SITE}/`,
+  '@type': 'ArtGallery', '@id': GALLERY_ID, name: 'Kramer', alternateName: ['Kramer Paris', 'Galerie Kramer'], url: `${SITE}/`,   // «Kramer Paris» is the name on the Google profile; «Galerie Kramer» is what people type
   image: LOGO, logo: LOGO, description: GALLERY_DESC, telephone: PHONE_TEL,
   address: { '@type': 'PostalAddress', streetAddress: '132 Bd de Magenta', postalCode: '75010', addressLocality: 'Paris', addressCountry: 'FR' },
   geo: GEO, hasMap: MAP_URL,
