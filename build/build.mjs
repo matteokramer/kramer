@@ -118,7 +118,7 @@ const courtesy = w => w.c === undefined ? "Courtoisie de l'artiste" : w.c;
 const credit = ph => !ph ? '' : (/^(matteo\s+)?kramer$/i.test(ph) ? 'Kramer' : 'Photo : ' + esc(ph));
 const workCap = (a, w, ph, det) => [
   `${esc(a.name)}, <em>${esc(w.t)}</em>${det ? ' (détail)' : ''}${w.d ? ', ' + esc(String(w.d)) : ''}.`,
-  [w.m, w.s, w.e].filter(Boolean).map(esc).join(', ') ? [w.m, w.s, w.e].filter(Boolean).map(esc).join(', ') + '.' : '',
+  [w.m, dc(w.s), w.e].filter(Boolean).map(esc).join(', ') ? [w.m, dc(w.s), w.e].filter(Boolean).map(esc).join(', ') + '.' : '',
   courtesy(w) ? esc(courtesy(w)) + '.' : '',
   credit(ph) ? credit(ph) + '.' : '',
 ].filter(Boolean).join(' ');
@@ -144,8 +144,10 @@ const workCapText = (a, w, ph, det) => workCap(a, w, ph, det).replace(/<\/?em>/g
 /* Gallery detail fields shared by the embedded GALLERY node (below) and the home page's
    ArtGallery node — one definition, so the two cannot drift. */
 const LOGO = `${SITE}/images/kramer_wordmark.png`;
+/* sizes are stored with a dot ("59.4 × 42 × 2 cm", parsed for the schema); shown with a decimal comma, as in the caption conventions */
+const dc = v => (v || '').replace(/(\d)\.(\d)/g, '$1,$2');
 const MAP_URL = 'https://www.google.com/maps/search/?api=1&query=132%20Bd%20de%20Magenta%2C%2075010%20Paris';
-const GALLERY_DESC = "Galerie d'art contemporain à Paris (10e) — galerie d'appartement, registre d'expositions.";
+const GALLERY_DESC = "Galerie d'art contemporain à Paris (10e) — registre d'expositions.";
 /* Verified 2026-09-15 against the French national address database (api-adresse.data.gouv.fr,
    confidence 0.979) and OpenStreetMap Nominatim, both agreeing to 4 decimal places. */
 const GEO = { '@type': 'GeoCoordinates', latitude: 48.880867, longitude: 2.352205 };
@@ -527,14 +529,14 @@ function page(a, i) {
      gallery's own Kramer shots) — unlike work plates, where "Kramer" stands bare. */
   const instCredit = ph => !ph ? '' : 'Photo : ' + (/^(matteo\s+)?kramer$/i.test(ph) ? 'Kramer' : esc(ph));
   const instCap = (ph, show) => `«${esc(show.title)}», vue d'installation, KRAMER, Paris, ${show.from.slice(0, 4)}.${instCredit(ph) ? ' ' + instCredit(ph) + '.' : ''}`;
-  const inquire = w => `<a class="work-inquire" href="#" data-t="${esc(w.t)}" data-d="${esc(w.d)}" data-s="${esc(w.s)}" data-r="${esc(refOf(w))}">Demander la fiche →</a>`;
+  const inquire = w => `<a class="work-inquire" href="#" data-t="${esc(w.t)}" data-d="${esc(w.d)}" data-s="${esc(dc(w.s))}" data-r="${esc(refOf(w))}">Demander la fiche →</a>`;
   const works = a.works.length ? `
     <h2 class="s-head">Œuvres — ${a.works.length} entrée${a.works.length > 1 ? 's' : ''}</h2>
     <div class="works-grid">
       ${a.works.map(w => {
         const show = showOfWork(a, w);
         const imgs = workImgs(w);
-        const baseAlt = esc(w.t + (w.m ? ', ' + w.m : '') + (w.s ? ' · ' + w.s : ''));
+        const baseAlt = esc(w.t + (w.m ? ', ' + w.m : '') + (w.s ? ' · ' + dc(w.s) : ''));
         /* no photograph yet → caption only; never a stand-in image */
         if (!imgs.length) return `<div class="work-item">
         <p class="work-cap">${workCap(a, w, '', false)}</p>
@@ -848,7 +850,7 @@ const swap = (src, re, txt, what) => { if (!re.test(src)) throw new Error(`index
 
 /* meta descriptions: gallery + the show the page is about */
 const lead = { 'en cours': 'Exposition en cours', 'à venir': 'Prochaine exposition', 'terminée': 'Dernière exposition' }[statusOf(CURRENT)];
-const homeDesc = `Kramer — galerie d'art contemporain, Paris 10e. Galerie d'appartement. ${lead} : « ${CURRENT.title} » (${CURRENT.code}), ${metaDates(CURRENT)}.`;
+const homeDesc = `Kramer — galerie d'art contemporain, Paris 10e. ${lead} : « ${CURRENT.title} » (${CURRENT.code}), ${metaDates(CURRENT)}.`;
 const homeOg = `${lead} « ${CURRENT.title} » · ${metaDates(CURRENT)} · galerie d'art contemporain, Paris 10e`;
 home = swap(home, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(homeDesc)}">`, 'meta description');
 home = swap(home, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(homeOg)}">`, 'og:description');
