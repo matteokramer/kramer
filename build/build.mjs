@@ -227,10 +227,10 @@ const WEBSITE_ID = `${SITE}/#website`;
    2026-12-01 (Matteo). Once the profile is verified, paste its share link into GBP_URL: it joins sameAs. */
 const NAP_ADDRESS = '132 Bd de Magenta, 75010 Paris';
 const PHONE_TEL = '+33759359582', PHONE_SHOWN = '+33 7 59 35 95 82';
-const GBP_URL = '';
+const GBP_URL = 'https://g.co/kg/g/11z4yzjdbw';   // the verified Google profile (knowledge-graph id from Matteo's share link, 2026-12-01)
 const GALLERY_ALT = "Kramer — wordmark de la galerie d'art contemporain, Paris 10e";
 const GALLERY = {
-  '@type': 'ArtGallery', '@id': GALLERY_ID, name: 'Kramer', alternateName: ['Kramer Paris', 'Galerie Kramer'], url: `${SITE}/`,   // «Kramer Paris» is the name on the Google profile; «Galerie Kramer» is what people type
+  '@type': 'ArtGallery', '@id': GALLERY_ID, name: 'Kramer', alternateName: 'Kramer Paris', url: `${SITE}/`,   // «Kramer» stays the name everywhere; «Kramer Paris» is only how the Google profile is titled
   image: LOGO, logo: LOGO, description: GALLERY_DESC, telephone: PHONE_TEL,
   address: { '@type': 'PostalAddress', streetAddress: '132 Bd de Magenta', postalCode: '75010', addressLocality: 'Paris', addressCountry: 'FR' },
   geo: GEO, hasMap: MAP_URL,
