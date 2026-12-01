@@ -18,7 +18,7 @@
    never stored. To see the site on another day:
      KRAMER_TODAY=2026-10-02 node build/build.mjs
 ============================================================ */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { SHOWS } from './shows.mjs';
@@ -168,12 +168,19 @@ const nameVariants = a => {
    resolves without a cross-page fetch. */
 const GALLERY_ID = `${SITE}/#gallery`;
 const WEBSITE_ID = `${SITE}/#website`;
+/* Name, address and phone are printed the same way everywhere (schema, home page, every page's
+   foot line) so Google Business Profile can match them — keep the three in step. Public since
+   2026-12-01 (Matteo). Once the profile is verified, paste its share link into GBP_URL: it joins sameAs. */
+const NAP_ADDRESS = '132 Bd de Magenta, 75010 Paris';
+const PHONE_TEL = '+33759359582', PHONE_SHOWN = '+33 7 59 35 95 82';
+const GBP_URL = '';
+const GALLERY_ALT = "Kramer — wordmark de la galerie d'art contemporain, Paris 10e";
 const GALLERY = {
   '@type': 'ArtGallery', '@id': GALLERY_ID, name: 'Kramer', url: `${SITE}/`,
-  image: LOGO, logo: LOGO, description: GALLERY_DESC,
+  image: LOGO, logo: LOGO, description: GALLERY_DESC, telephone: PHONE_TEL,
   address: { '@type': 'PostalAddress', streetAddress: '132 Bd de Magenta', postalCode: '75010', addressLocality: 'Paris', addressCountry: 'FR' },
   geo: GEO, hasMap: MAP_URL,
-  sameAs: ['https://www.instagram.com/galeriekramer/'],
+  sameAs: ['https://www.instagram.com/galeriekramer/', ...(GBP_URL ? [GBP_URL] : [])],
 };
 /* the home page adds the two fields only it carries */
 const HOME_GALLERY = {
@@ -189,17 +196,17 @@ const IS_PART_OF = { '@type': 'WebSite', '@id': WEBSITE_ID, name: 'Kramer', url:
 const CF_BEACON = CF_TOKEN ? `<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='${JSON.stringify({ token: CF_TOKEN })}'></script>` : '';
 
 /* Every generated page: same head, same pinned chrome, same footer line. */
-const shell = ({ depth, title, desc, url, ogTitle, ogDesc, ogImage, ogAlt, ogType = 'website', ld, topRight, main, script }) => {
+const shell = ({ depth, title, desc, url, ogTitle, ogDesc, ogImage, ogAlt, ogType = 'website', ld, topRight, main, script, lang = 'fr', headExtra = '' }) => {
   const up = '../'.repeat(depth);
   return `<!DOCTYPE html>
-<html lang="fr">
+<html lang="${lang}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
-<link rel="icon" href="${up}images/edelweiss.svg">
+${headExtra}<link rel="icon" href="${up}images/edelweiss.svg">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <meta property="og:type" content="${ogType}">
 <meta property="og:title" content="${esc(ogTitle)}">
@@ -238,7 +245,7 @@ ${CF_BEACON}
 /* the home page's footer line, on every other page too: just the legal link */
 const pageFoot = depth => {
   const up = '../'.repeat(depth);
-  return `<p class="page-foot"><a href="${up}#mentions-legales">Mentions légales</a></p>`;
+  return `<p class="page-foot"><span class="foot-nap">Kramer · <a href="${esc(MAP_URL)}" target="_blank" rel="noopener">${esc(NAP_ADDRESS)}</a> · sur rendez-vous · <a href="tel:${PHONE_TEL}">${esc(PHONE_SHOWN)}</a></span><br><a href="${up}#mentions-legales">Mentions légales</a></p>`;
 };
 
 /* Presse: reverse-chronological outbound links (publication — «title», author), the
@@ -590,6 +597,17 @@ function page(a, i) {
     <div class="cv">${cvBlock('Solo exhibitions', a.solo)}${cvBlock('Group exhibitions', a.group)}${extras}${presseBlock}
     </div>` : '';
 
+  /* the other artists of each show this one was in — internal links, and the only way two record pages find each other */
+  const withRows = aShows.map(sh => {
+    const others = sh.artists.filter(n => n !== a.name).map(n => { const b = ARTISTS.find(x => x.name === n); return b ? `<a href="../${b.slug}/">${esc(n)}</a>` : esc(n); });
+    return others.length ? `<div class="cv-row"><span class="cv-yr">${esc(sh.code)}</span><span><a href="../../expositions/${sh.slug}/">${esc(sh.title)}</a>, avec ${others.join(', ')}</span></div>` : '';
+  }).filter(Boolean);
+  const withBlock = withRows.length ? `
+    <div class="cv">
+    <h2 class="cv-section">Expositions collectives chez Kramer</h2>
+    ${withRows.join('\n    ')}
+    </div>` : '';
+
   const main = `  <p class="crumb"><a href="../">Registre des artistes</a> › ${esc(a.name)}</p>
 
   <article>
@@ -600,7 +618,7 @@ function page(a, i) {
   </div>
 
   ${bio}
-${works}${cv}
+${works}${cv}${withBlock}
   </article>
   ${pageFoot(2)}`;
 
@@ -620,7 +638,7 @@ ${works}${cv}
     depth: 2, title: titleTxt, desc: descTxt, url,
     ogType: 'profile', ogTitle: `${a.name} — Kramer`, ogDesc,
     ogImage: heroImg || LOGO,
-    ogAlt: heroImg ? a.name + (a.works[0] ? ' — ' + a.works[0].t : '') : 'Kramer',
+    ogAlt: heroImg ? a.name + (a.works[0] ? ' — ' + a.works[0].t : '') : GALLERY_ALT,
     ld: jsonld, topRight: `Entrée ${entry}`, main, script,
   });
 }
@@ -711,7 +729,7 @@ function setProseLang(l){
   return shell({
     depth: 2, title: titleTxt, desc: metaDesc, url,
     ogTitle: `${s.title} — Kramer`, ogDesc: `Exposition ${s.dates} · Kramer, galerie d'art contemporain, Paris 10e`,
-    ogImage, ogAlt: views.length ? `${s.title} — vue d'installation` : 'Kramer',
+    ogImage, ogAlt: views.length ? `${s.title} — vue d'installation` : GALLERY_ALT,
     ld, topRight: s.code, main, script,
   });
 }
@@ -747,7 +765,7 @@ ${list.map(s => showItem(s, `${s.slug}/`, { artists: true, status: false })).joi
 ${body}
   </article>
   ${pageFoot(1)}`;
-  return shell({ depth: 1, title: titleTxt, desc, url, ogTitle: 'Registre des expositions — Kramer', ogDesc: desc, ogImage: LOGO, ogAlt: 'Kramer', ld, topRight: 'Registre', main, script: '' });
+  return shell({ depth: 1, title: titleTxt, desc, url, ogTitle: 'Registre des expositions — Kramer', ogDesc: desc, ogImage: LOGO, ogAlt: GALLERY_ALT, ld, topRight: 'Registre', main, script: '' });
 }
 
 /* ------------------------------------------------------------
@@ -784,7 +802,7 @@ ${items}
   </article>
   ${pageFoot(1)}
   <div class="artist-hover-preview" id="ahp" aria-hidden="true"><img id="ahp-img" alt=""></div>`;
-  return shell({ depth: 1, title: titleTxt, desc, url, ogTitle: 'Registre des artistes — Kramer', ogDesc: desc, ogImage: LOGO, ogAlt: 'Kramer', ld, topRight: 'Registre', main, script: ARTIST_HOVER_JS });
+  return shell({ depth: 1, title: titleTxt, desc, url, ogTitle: 'Registre des artistes — Kramer', ogDesc: desc, ogImage: LOGO, ogAlt: GALLERY_ALT, ld, topRight: 'Registre', main, script: ARTIST_HOVER_JS });
 }
 
 /* /artistes/ only: floats a work plate beside a name on hover/focus — a quick look before
@@ -816,6 +834,106 @@ const ARTIST_HOVER_JS = `(function(){
 })();
 `;
 
+
+/* ------------------------------------------------------------
+   TEXTES — signed editorial texts, one markdown file each in build/texts/ (see its README).
+   Nothing is generated while the folder holds no text: no page, no home section, no sitemap row.
+------------------------------------------------------------ */
+const loadTexts = () => {
+  const dir = join(WEB, 'build', 'texts');
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter(f => f.endsWith('.md') && f.toLowerCase() !== 'readme.md').sort().map(f => {
+    const raw = readFileSync(join(dir, f), 'utf8');
+    const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+    if (!m) throw new Error(`texts/${f}: front matter missing`);
+    const fm = {};
+    for (const line of m[1].split('\n')) { const k = line.match(/^(\w+):\s*(.*?)\s*(?:#.*)?$/); if (k) fm[k[1]] = k[2]; }
+    for (const k of ['slug', 'title', 'desc', 'date', 'lang']) if (!fm[k]) throw new Error(`texts/${f}: "${k}" missing`);
+    if (!/^[a-z0-9-]+$/.test(fm.slug)) throw new Error(`texts/${f}: slug must be lowercase ASCII with hyphens`);
+    if (!['fr', 'en'].includes(fm.lang)) throw new Error(`texts/${f}: lang must be fr or en`);
+    return { ...fm, body: m[2].trim(), about: fm.about ? fm.about.split(',').map(x => x.trim()).filter(Boolean) : [] };
+  });
+};
+const TEXTS = loadTexts();
+const textPath = t => t.lang === 'en' ? `en/texts/${t.slug}/` : `textes/${t.slug}/`;
+const textUrl = t => `${SITE}/${textPath(t)}`;
+const TEXT_BY_LANG = lang => TEXTS.filter(t => t.lang === lang).sort((a, b) => b.date.localeCompare(a.date));
+/* [[Hugo Hectus]] → artist page, [[KR04]] → show page; anchor = the name or title. Any other [[…]] is an error. */
+const mdInline = (txt, up) => esc(txt)
+  .replace(/\[\[([^\]]+)\]\]/g, (_, n) => {
+    const a = ARTISTS.find(x => x.name === n);
+    if (a) return `<a href="${up}artistes/${a.slug}/">${n}</a>`;
+    const sh = SHOWS.find(x => x.code === n);
+    if (sh) return `<a href="${up}expositions/${sh.slug}/">${esc(sh.title)}</a>`;
+    throw new Error(`texts: [[${n}]] is neither an artist with a page nor a show code`);
+  })
+  .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)/g, (_, l, h) => `<a href="${h}"${h.startsWith('http') ? ' rel="noopener"' : ''}>${l}</a>`)
+  .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
+const mdBody = (md, up) => md.split(/\n{2,}/).map(b => {
+  b = b.trim();
+  let m;
+  if ((m = b.match(/^(#{2,3})\s+(.*)$/))) return `<h${m[1].length}>${mdInline(m[2], up)}</h${m[1].length}>`;
+  if (/^(-|\*)\s/.test(b)) return `<ul>${b.split('\n').map(l => `<li>${mdInline(l.replace(/^(-|\*)\s+/, ''), up)}</li>`).join('')}</ul>`;
+  if (b.startsWith('>')) return `<blockquote>${mdInline(b.split('\n').map(l => l.replace(/^>\s?/, '')).join(' '), up)}</blockquote>`;
+  return `<p>${mdInline(b.replace(/\n/g, ' '), up)}</p>`;
+}).join('\n');
+const AUTHOR = { '@type': 'Person', name: 'Matteo Kramer', url: `${SITE}/` };
+const textPage = t => {
+  const depth = t.lang === 'en' ? 3 : 2, up = '../'.repeat(depth), url = textUrl(t);
+  const idxUrl = `${SITE}/${t.lang === 'en' ? 'en/texts/' : 'textes/'}`;
+  const idxName = t.lang === 'en' ? 'Texts' : 'Textes';
+  const alt = t.alt && TEXTS.find(x => x.slug === t.alt && x.lang !== t.lang);
+  if (t.alt && !alt) warn(`text « ${t.title} »: alt "${t.alt}" is not a text in the other language`);
+  const about = t.about.map(n => {
+    const a = ARTISTS.find(x => x.name === n), sh = SHOWS.find(x => x.code === n);
+    if (a) return { '@type': 'Person', name: a.name, url: `${SITE}/artistes/${a.slug}/` };
+    if (sh) return { '@type': 'ExhibitionEvent', name: sh.title, url: showUrl(sh) };
+    throw new Error(`text « ${t.title} »: about "${n}" is neither an artist nor a show code`);
+  });
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebPage', '@id': url, url, name: t.title, description: t.desc, inLanguage: t.lang, isPartOf: IS_PART_OF, breadcrumb: { '@id': `${url}#breadcrumb` }, mainEntity: { '@id': `${url}#article` } },
+    breadcrumbNode(url, [['Accueil', `${SITE}/`], [idxName, idxUrl], [t.title, url]]),
+    { '@type': 'Article', '@id': `${url}#article`, headline: t.title, description: t.desc, inLanguage: t.lang, url, mainEntityOfPage: { '@id': url },
+      datePublished: t.date, dateModified: t.updated || t.date, author: AUTHOR, publisher: { '@id': GALLERY_ID }, image: LOGO,
+      ...(about.length ? { about } : {}) },
+    GALLERY,
+  ] };
+  const headExtra = alt ? [[t, t.lang], [alt, alt.lang]].map(([x, l]) => `<link rel="alternate" hreflang="${l}" href="${textUrl(x)}">\n`).join('') + `<link rel="alternate" hreflang="x-default" href="${textUrl(t.lang === 'fr' ? t : alt)}">\n` : '';
+  const main = `  <p class="crumb"><a href="${up}">Accueil</a> › <a href="../">${idxName}</a></p>
+
+  <article>
+  <h1 class="a-name">${esc(t.title)}</h1>
+  <p class="a-ref">${pressDate(t.updated || t.date)} · Matteo Kramer</p>
+  <div class="prose text-body">
+${mdBody(t.body, up)}
+  </div>
+  </article>
+  ${pageFoot(depth)}`;
+  return shell({ depth, lang: t.lang, headExtra, title: `${t.title} · Kramer, Paris`, desc: t.desc, url, ogTitle: `${t.title} — Kramer`, ogDesc: t.desc, ogImage: LOGO, ogAlt: GALLERY_ALT, ogType: 'article', ld, topRight: idxName, main, script: '' });
+};
+const textsIndex = lang => {
+  const list = TEXT_BY_LANG(lang), depth = lang === 'en' ? 2 : 1, up = '../'.repeat(depth);
+  const url = `${SITE}/${lang === 'en' ? 'en/texts/' : 'textes/'}`;
+  const name = lang === 'en' ? 'Texts' : 'Textes';
+  const desc = lang === 'en' ? `Texts signed by Matteo Kramer — notes from the practice of an art gallery in Paris.` : `Textes signés Matteo Kramer — notes tirées de la pratique d'une galerie d'art contemporain à Paris.`;
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'CollectionPage', '@id': url, url, name, description: desc, inLanguage: lang, isPartOf: IS_PART_OF, breadcrumb: { '@id': `${url}#breadcrumb` } },
+    breadcrumbNode(url, [['Accueil', `${SITE}/`], [name, url]]), GALLERY,
+  ] };
+  const items = list.map(t => `        <li class="ev-item"><a class="ev-link" href="${t.slug}/"><div class="ev-body"><p class="exh-ref">${pressDate(t.date)}</p><p class="ac-big">${esc(t.title)}</p></div></a></li>`).join('\n');
+  const main = `  <p class="crumb"><a href="${up}">Accueil</a> › ${name}</p>
+
+  <article>
+  <h1 class="a-name">${name}</h1>
+  <p class="a-ref">${plural(list.length, lang === 'en' ? 'text' : 'texte')}</p>
+      <ul class="ev-list">
+${items}
+      </ul>
+  </article>
+  ${pageFoot(depth)}`;
+  return shell({ depth, lang, title: `${name} · Kramer, Paris`, desc, url, ogTitle: `${name} — Kramer`, ogDesc: desc, ogImage: LOGO, ogAlt: GALLERY_ALT, ld, topRight: name, main, script: '' });
+};
+
 /* ------------------------------------------------------------
    WRITE THE PAGES
 ------------------------------------------------------------ */
@@ -835,8 +953,11 @@ const REG = registerRows();
 put('artistes/index.html', artistesIndex(REG));
 for (const s of SHOWS) put(`expositions/${s.slug}/index.html`, showPage(s));
 put('expositions/index.html', expositionsIndex());
+for (const t of TEXTS) put(textPath(t) + 'index.html', textPage(t));
+for (const lang of ['fr', 'en']) if (TEXT_BY_LANG(lang).length) put((lang === 'en' ? 'en/texts/' : 'textes/') + 'index.html', textsIndex(lang));
 
-const urls = [`${SITE}/`, `${SITE}/expositions/`, ...showsDesc.map(showUrl), `${SITE}/artistes/`, ...ARTISTS.map(a => `${SITE}/artistes/${a.slug}/`)];
+const urls = [`${SITE}/`, `${SITE}/expositions/`, ...showsDesc.map(showUrl), `${SITE}/artistes/`, ...ARTISTS.map(a => `${SITE}/artistes/${a.slug}/`),
+  ...['fr', 'en'].flatMap(l => TEXT_BY_LANG(l).length ? [`${SITE}/${l === 'en' ? 'en/texts/' : 'textes/'}`] : []), ...TEXTS.map(textUrl)];
 
 /* ------------------------------------------------------------
    THE HOME PAGE — regenerate the fenced regions, nothing else
@@ -923,8 +1044,18 @@ ${cur}
       <ul class="ev-list">
 ${pastShows.map(s => showItem(s, `expositions/${s.slug}/`, { showCode: false, status: false, checkbox: true, cur: false })).join('\n')}
       </ul>
+      <p class="reg-more"><a href="expositions/">Registre complet — ${plural(showsDesc.length, 'entrée')} →</a></p>
     </div>`);
 }
+
+/* Textes — only when at least one French text is published; with none, nothing is printed */
+home = region(home, 'textes', !TEXT_BY_LANG('fr').length ? '' : `    <div class="section" id="section-textes">
+      <h2 class="s-head">Textes — ${plural(TEXT_BY_LANG('fr').length, 'entrée')}</h2>
+      <ul class="ev-list">
+${TEXT_BY_LANG('fr').map(t => `        <li class="ev-item"><a class="ev-link" href="textes/${t.slug}/"><div class="cb-box"></div><div class="ev-body"><p class="ac-big">${esc(t.title)}</p></div></a></li>`).join('\n')}
+      </ul>
+      <p class="reg-more"><a href="textes/">Tous les textes →</a></p>
+    </div>`);
 
 /* Registre des événements — home page: upcoming/current only, no internal code. Past events
    aren't lost, they stay on record on their own show's page (the real archive); llms.txt's
@@ -955,11 +1086,7 @@ writeFileSync(join(WEB, 'index.html'), home);
    run overwrites it. A page that hasn't changed since June stops claiming a same-day edit on
    every build, which is the point: a sitemap that always says "everything changed today" gets
    discounted by crawlers. */
-const relOf = u => u === `${SITE}/` ? 'index.html'
-  : u === `${SITE}/expositions/` ? 'expositions/index.html'
-  : u === `${SITE}/artistes/` ? 'artistes/index.html'
-  : u.includes('/expositions/') ? `expositions/${u.split('/').filter(Boolean).pop()}/index.html`
-  : `artistes/${u.split('/').filter(Boolean).pop()}/index.html`;
+const relOf = u => u.slice(SITE.length + 1) + 'index.html';
 const oldSitemapPath = join(WEB, 'sitemap.xml');
 const oldLastmod = new Map();
 if (existsSync(oldSitemapPath)) {
@@ -1001,6 +1128,7 @@ if (existsSync(join(WEB, 'llms.txt'))) {
   const llms = readFileSync(join(WEB, 'llms.txt'), 'utf8');
   for (const s of SHOWS) if (!llms.includes(s.code) || !llms.includes(showUrl(s))) warn(`llms.txt does not list ${s.code} « ${s.title} » with ${showUrl(s)}`);
   /* …and each past event, as a line naming its kind and «(CODE)» */
+  for (const t of TEXTS) if (!llms.includes(textUrl(t))) warn(`llms.txt does not list the text « ${t.title} » (${textUrl(t)})`);
   const lines = llms.split('\n');
   for (const ev of pastEvents) if (!lines.some(l => l.includes(ev.kind) && l.includes(`(${ev.code})`))) warn(`llms.txt does not list the past event «${ev.kind} (${ev.code})» — add it under « Registre des événements (passés) »`);
 }

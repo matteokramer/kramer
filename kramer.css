@@ -109,6 +109,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 /* Artist Instagram mentions in a statement — permanently link-blue, not just on click */
 .prose a{color:var(--link)}
 .prose a:hover{text-decoration:underline}
+/* /textes/ — long-form editorial texts (generated from build/texts/*.md) */
+.text-body{padding:0 10px 24px}
+.text-body h2{font-size:14px;line-height:22px;font-weight:700;margin:1.6em 0 .4em}
+.text-body h3{font-size:14px;line-height:22px;font-weight:400;font-style:italic;margin:1.3em 0 .3em}
+.text-body ul{list-style:disc;margin:0 0 .75em 1.2em;max-width:68ch}
+.text-body blockquote{margin:0 0 .75em;padding-left:10px;border-left:1px solid #222;max-width:68ch}
 .lang-toggle{font-size:9px;letter-spacing:.03em;color:rgba(0,0,0,.6);margin-bottom:12px}
 .lang-toggle a{color:inherit;font-family:inherit;text-decoration:underline}
 .lang-toggle a:active{color:var(--link-active)}

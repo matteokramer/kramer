@@ -1,8 +1,8 @@
 # Kramer — registre des expositions
 
 > Kramer est une galerie d'art contemporain à Paris (132 Bd de Magenta, 75010, 4e étage),
-> conçue comme un « registre des expositions » auto-institué — une galerie d'appartement
-> qui adopte une forme institutionnelle et administrative. Visites sur rendez-vous et lors
+> conçue comme un « registre des expositions » auto-institué, sous une forme
+> institutionnelle et administrative. Visites sur rendez-vous et lors
 > des vernissages. Territoire thématique : humains/technologie, humains/nature, diaspora,
 > altérité, classe.
 

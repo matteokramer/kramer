@@ -32,3 +32,7 @@ Thumbs.db
 
 # Internal project notes — now lives in the vault root (KRAMER/CLAUDE.md), not in the public repo
 CLAUDE.md
+
+# Offline since 2026-12-01 (Matteo): not for public view. Files stay on disk; to republish, delete these two lines and git add them.
+/depot/
+/rsvp/
