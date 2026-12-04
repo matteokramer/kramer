@@ -145,7 +145,7 @@ export const SHOWS = [
         { f: 'kr03-perf-03-nicole.jpg', ph: 'Andréas F.', cap: "Nicole, « Contained / Containing », performance, 22 octobre 2026.", alt: "Nicole, « Contained / Containing », performance, 22 octobre 2026 — performeuses en blanc entre portants et miroirs" },
         ],
         ld: [{ '@type': 'Event', '@id': `${U3}#performance`, name: 'Contained / Containing — performance de Nicole',
-          startDate: '2026-10-22T18:30:00+02:00', isAccessibleForFree: true,
+          startDate: '2026-10-22T18:30:00+02:00', endDate: '2026-10-22T20:30:00+02:00', isAccessibleForFree: true,
           performer: { '@type': 'Person', '@id': `${SITE}/artistes/nicole/#person`, name: 'Nicole' },
           image: [`${SITE}/images/installation/kr03-perf-01-nicole.jpg`, `${SITE}/images/installation/kr03-perf-02-nicole.jpg`, `${SITE}/images/installation/kr03-perf-03-nicole.jpg`],
           description: "Performance de Nicole, dans le cadre de l'exposition « Magenta Made Me Hardcore » (KR03)." }] },
@@ -285,6 +285,7 @@ export const SHOWS = [
             "@id": `${U1}#dinner`,
             name: "TV Dinner — Hadya",
             startDate: "2026-08-29T19:00:00+02:00",
+            endDate: "2026-08-29T21:00:00+02:00",
             superEvent: {
               "@id": `${U1}#projection`
             },
