@@ -1,16 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://kramer.paris/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/"/>
   </url>
-  <url><loc>https://kramer.paris/expositions/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/visite/</loc><lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/visite/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/visite/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/visite/"/>
+  </url>
+  <url><loc>https://kramer.paris/a-propos/</loc><lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/a-propos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/a-propos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/a-propos/"/>
+  </url>
+  <url><loc>https://kramer.paris/expositions/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/expositions/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/expositions/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/expositions/"/>
   </url>
-  <url><loc>https://kramer.paris/expositions/kr04-visitors-cruelty-personal-hygiene/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/expositions/kr04-visitors-cruelty-personal-hygiene/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/expositions/kr04-visitors-cruelty-personal-hygiene/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/expositions/kr04-visitors-cruelty-personal-hygiene/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/expositions/kr04-visitors-cruelty-personal-hygiene/"/>
@@ -21,7 +31,7 @@
     <image:image><image:loc>https://kramer.paris/images/installation/kr04-inst-05-hectus.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr04-inst-06-hectus.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/expositions/kr03-magenta-made-me-hardcore/</loc><lastmod>2026-12-04</lastmod>
+  <url><loc>https://kramer.paris/expositions/kr03-magenta-made-me-hardcore/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/expositions/kr03-magenta-made-me-hardcore/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/expositions/kr03-magenta-made-me-hardcore/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/expositions/kr03-magenta-made-me-hardcore/"/>
@@ -44,7 +54,7 @@
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-perf-02-nicole.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-perf-03-nicole.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/expositions/kr02-self/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/expositions/kr02-self/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/expositions/kr02-self/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/expositions/kr02-self/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/expositions/kr02-self/"/>
@@ -53,7 +63,7 @@
     <image:image><image:loc>https://kramer.paris/images/installation/kr02-inst-03-ninot-belyavskiy.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr02-inst-04-ninot-hall.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/expositions/kr01-la-bride/</loc><lastmod>2026-12-04</lastmod>
+  <url><loc>https://kramer.paris/expositions/kr01-la-bride/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/expositions/kr01-la-bride/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/expositions/kr01-la-bride/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/expositions/kr01-la-bride/"/>
@@ -67,12 +77,12 @@
     <image:image><image:loc>https://kramer.paris/images/installation/kr01-inst-08-kaiser-del-santo.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr01-inst-09-baumann-del-santo.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/artistes/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/artistes/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/"/>
   </url>
-  <url><loc>https://kramer.paris/artistes/alexis-puget/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/artistes/alexis-puget/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/alexis-puget/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/alexis-puget/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/alexis-puget/"/>
@@ -83,7 +93,7 @@
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-inst-05-nicole-puget.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-inst-06-granoth-naujoks-puget.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/artistes/annael-shavit/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/artistes/annael-shavit/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/annael-shavit/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/annael-shavit/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/annael-shavit/"/>
@@ -93,7 +103,7 @@
     <image:image><image:loc>https://kramer.paris/images/works/annael-shavit--chocolate-labrador--det-3.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/works/annael-shavit--chocolate-labrador--inst-2.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/artistes/caroline-ventura/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/artistes/caroline-ventura/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/caroline-ventura/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/caroline-ventura/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/caroline-ventura/"/>
@@ -104,7 +114,7 @@
     <image:image><image:loc>https://kramer.paris/images/works/caroline-ventura--stickers--obj-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-inst-03-khrapova-nicole-ventura.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/artistes/enam-granoth/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/artistes/enam-granoth/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/enam-granoth/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/enam-granoth/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/enam-granoth/"/>
@@ -115,7 +125,7 @@
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-inst-09-granoth-naujoks-nicole.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-inst-10-granoth-naujoks.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/artistes/gaia-del-santo/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/artistes/gaia-del-santo/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/gaia-del-santo/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/gaia-del-santo/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/gaia-del-santo/"/>
@@ -126,7 +136,7 @@
     <image:image><image:loc>https://kramer.paris/images/works/gaia-del-santo--inst-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr01-inst-08-kaiser-del-santo.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/artistes/henri-chetaille/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/artistes/henri-chetaille/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/henri-chetaille/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/henri-chetaille/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/henri-chetaille/"/>
@@ -137,7 +147,7 @@
     <image:image><image:loc>https://kramer.paris/images/works/henri-chetaille--dents-de-cheval--det-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/works/henri-chetaille--dents-de-cheval--det-2.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/artistes/hugo-hectus/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/artistes/hugo-hectus/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/hugo-hectus/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/hugo-hectus/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/hugo-hectus/"/>
@@ -165,7 +175,7 @@
     <image:image><image:loc>https://kramer.paris/images/works/hugo-hectus--untitled--obj-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/works/hugo-hectus--untitled-boiseries--obj-1.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/artistes/hyewon-mia-lee/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/artistes/hyewon-mia-lee/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/hyewon-mia-lee/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/hyewon-mia-lee/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/hyewon-mia-lee/"/>
@@ -177,7 +187,7 @@
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-inst-02-khrapova-lee-nicole-puget.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-inst-04-khrapova-lee-puget.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/artistes/jaakko-uljas/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/artistes/jaakko-uljas/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/jaakko-uljas/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/jaakko-uljas/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/jaakko-uljas/"/>
@@ -189,7 +199,7 @@
     <image:image><image:loc>https://kramer.paris/images/works/jaakko-uljas--showdown--obj-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr01-inst-07-baumann-uljas.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/artistes/jurgen-baumann/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/artistes/jurgen-baumann/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/jurgen-baumann/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/jurgen-baumann/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/jurgen-baumann/"/>
@@ -201,7 +211,7 @@
     <image:image><image:loc>https://kramer.paris/images/works/jurgen-baumann--karkass--det-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/works/jurgen-baumann--karkass--obj-2.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/artistes/karim-hussein/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/artistes/karim-hussein/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/karim-hussein/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/karim-hussein/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/karim-hussein/"/>
@@ -209,7 +219,7 @@
     <image:image><image:loc>https://kramer.paris/images/works/karim-hussein--pyramiden-und-katze--obj-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/works/karim-hussein--break-time--obj-1.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/artistes/luka-naujoks/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/artistes/luka-naujoks/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/luka-naujoks/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/luka-naujoks/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/luka-naujoks/"/>
@@ -219,7 +229,7 @@
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-inst-09-granoth-naujoks-nicole.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-inst-10-granoth-naujoks.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/artistes/nanna-kaiser/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/artistes/nanna-kaiser/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/nanna-kaiser/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/nanna-kaiser/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/nanna-kaiser/"/>
@@ -230,7 +240,7 @@
     <image:image><image:loc>https://kramer.paris/images/works/nanna-kaiser--ginger--obj-4.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/works/nanna-kaiser--ginger--det-1.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/artistes/nicole/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/artistes/nicole/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/nicole/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/nicole/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/nicole/"/>
@@ -246,7 +256,7 @@
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-inst-09-granoth-naujoks-nicole.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-inst-16-lee-nicole.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/artistes/noemie-ninot/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/artistes/noemie-ninot/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/noemie-ninot/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/noemie-ninot/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/noemie-ninot/"/>
@@ -257,7 +267,7 @@
     <image:image><image:loc>https://kramer.paris/images/installation/kr02-inst-02-ninot-belyavskiy.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr02-inst-04-ninot-hall.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/artistes/padyn-humble/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/artistes/padyn-humble/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/padyn-humble/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/padyn-humble/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/padyn-humble/"/>
@@ -265,14 +275,14 @@
     <image:image><image:loc>https://kramer.paris/images/installation/kr01-inst-01-humble-kighuradze.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/works/padyn-humble--empty-prayers--inst-3.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/artistes/pouria-khojastehpay/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/artistes/pouria-khojastehpay/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/pouria-khojastehpay/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/pouria-khojastehpay/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/pouria-khojastehpay/"/>
     <image:image><image:loc>https://kramer.paris/images/works/pouria-khojastehpay--sans-titre--obj-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/works/pouria-khojastehpay--sans-titre--obj-2.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/artistes/signe-ralkov/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/artistes/signe-ralkov/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/signe-ralkov/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/signe-ralkov/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/signe-ralkov/"/>
@@ -283,14 +293,14 @@
     <image:image><image:loc>https://kramer.paris/images/works/signe-ralkov--restoration-film-i--obj-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/works/signe-ralkov--baumann-ralkov-kaiser-inst-2.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/artistes/sonny-hall/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/artistes/sonny-hall/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/sonny-hall/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/sonny-hall/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/sonny-hall/"/>
     <image:image><image:loc>https://kramer.paris/images/works/sonny-hall--eating-kisses--obj-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/works/sonny-hall--eating-kisses--obj-2.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/artistes/tekla-kighuradze/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/artistes/tekla-kighuradze/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/tekla-kighuradze/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/tekla-kighuradze/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/tekla-kighuradze/"/>
@@ -302,7 +312,7 @@
     <image:image><image:loc>https://kramer.paris/images/works/tekla-kighuradze--disappear-appear--det-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr01-inst-03-kighuradze-ralkov.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/artistes/yury-belyavskiy/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/artistes/yury-belyavskiy/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/yury-belyavskiy/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/yury-belyavskiy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/yury-belyavskiy/"/>
@@ -311,7 +321,7 @@
     <image:image><image:loc>https://kramer.paris/images/works/yury-belyavskiy--lift-me--obj-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/works/yury-belyavskiy--lift-me--obj-2.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/artistes/yeva-khrapova/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/artistes/yeva-khrapova/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/yeva-khrapova/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/yeva-khrapova/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/yeva-khrapova/"/>
@@ -322,17 +332,27 @@
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-inst-02-khrapova-lee-nicole-puget.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-inst-04-khrapova-lee-puget.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/en/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/en/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/"/>
   </url>
-  <url><loc>https://kramer.paris/en/expositions/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/en/visite/</loc><lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/visite/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/visite/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/visite/"/>
+  </url>
+  <url><loc>https://kramer.paris/en/a-propos/</loc><lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/a-propos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/a-propos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/a-propos/"/>
+  </url>
+  <url><loc>https://kramer.paris/en/expositions/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/expositions/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/expositions/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/expositions/"/>
   </url>
-  <url><loc>https://kramer.paris/en/expositions/kr04-visitors-cruelty-personal-hygiene/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/en/expositions/kr04-visitors-cruelty-personal-hygiene/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/expositions/kr04-visitors-cruelty-personal-hygiene/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/expositions/kr04-visitors-cruelty-personal-hygiene/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/expositions/kr04-visitors-cruelty-personal-hygiene/"/>
@@ -343,7 +363,7 @@
     <image:image><image:loc>https://kramer.paris/images/installation/kr04-inst-05-hectus.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr04-inst-06-hectus.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/en/expositions/kr03-magenta-made-me-hardcore/</loc><lastmod>2026-12-04</lastmod>
+  <url><loc>https://kramer.paris/en/expositions/kr03-magenta-made-me-hardcore/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/expositions/kr03-magenta-made-me-hardcore/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/expositions/kr03-magenta-made-me-hardcore/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/expositions/kr03-magenta-made-me-hardcore/"/>
@@ -366,7 +386,7 @@
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-perf-02-nicole.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-perf-03-nicole.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/en/expositions/kr02-self/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/en/expositions/kr02-self/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/expositions/kr02-self/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/expositions/kr02-self/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/expositions/kr02-self/"/>
@@ -375,7 +395,7 @@
     <image:image><image:loc>https://kramer.paris/images/installation/kr02-inst-03-ninot-belyavskiy.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr02-inst-04-ninot-hall.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/en/expositions/kr01-la-bride/</loc><lastmod>2026-12-04</lastmod>
+  <url><loc>https://kramer.paris/en/expositions/kr01-la-bride/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/expositions/kr01-la-bride/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/expositions/kr01-la-bride/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/expositions/kr01-la-bride/"/>
@@ -389,12 +409,12 @@
     <image:image><image:loc>https://kramer.paris/images/installation/kr01-inst-08-kaiser-del-santo.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr01-inst-09-baumann-del-santo.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/en/artistes/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/en/artistes/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/"/>
   </url>
-  <url><loc>https://kramer.paris/en/artistes/alexis-puget/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/en/artistes/alexis-puget/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/alexis-puget/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/alexis-puget/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/alexis-puget/"/>
@@ -405,7 +425,7 @@
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-inst-05-nicole-puget.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-inst-06-granoth-naujoks-puget.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/en/artistes/annael-shavit/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/en/artistes/annael-shavit/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/annael-shavit/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/annael-shavit/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/annael-shavit/"/>
@@ -415,7 +435,7 @@
     <image:image><image:loc>https://kramer.paris/images/works/annael-shavit--chocolate-labrador--det-3.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/works/annael-shavit--chocolate-labrador--inst-2.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/en/artistes/caroline-ventura/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/en/artistes/caroline-ventura/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/caroline-ventura/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/caroline-ventura/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/caroline-ventura/"/>
@@ -426,7 +446,7 @@
     <image:image><image:loc>https://kramer.paris/images/works/caroline-ventura--stickers--obj-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-inst-03-khrapova-nicole-ventura.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/en/artistes/enam-granoth/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/en/artistes/enam-granoth/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/enam-granoth/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/enam-granoth/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/enam-granoth/"/>
@@ -437,7 +457,7 @@
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-inst-09-granoth-naujoks-nicole.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-inst-10-granoth-naujoks.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/en/artistes/gaia-del-santo/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/en/artistes/gaia-del-santo/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/gaia-del-santo/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/gaia-del-santo/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/gaia-del-santo/"/>
@@ -448,7 +468,7 @@
     <image:image><image:loc>https://kramer.paris/images/works/gaia-del-santo--inst-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr01-inst-08-kaiser-del-santo.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/en/artistes/henri-chetaille/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/en/artistes/henri-chetaille/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/henri-chetaille/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/henri-chetaille/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/henri-chetaille/"/>
@@ -459,7 +479,7 @@
     <image:image><image:loc>https://kramer.paris/images/works/henri-chetaille--dents-de-cheval--det-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/works/henri-chetaille--dents-de-cheval--det-2.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/en/artistes/hugo-hectus/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/en/artistes/hugo-hectus/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/hugo-hectus/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/hugo-hectus/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/hugo-hectus/"/>
@@ -487,7 +507,7 @@
     <image:image><image:loc>https://kramer.paris/images/works/hugo-hectus--untitled--obj-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/works/hugo-hectus--untitled-boiseries--obj-1.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/en/artistes/hyewon-mia-lee/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/en/artistes/hyewon-mia-lee/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/hyewon-mia-lee/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/hyewon-mia-lee/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/hyewon-mia-lee/"/>
@@ -499,7 +519,7 @@
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-inst-02-khrapova-lee-nicole-puget.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-inst-04-khrapova-lee-puget.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/en/artistes/jaakko-uljas/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/en/artistes/jaakko-uljas/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/jaakko-uljas/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/jaakko-uljas/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/jaakko-uljas/"/>
@@ -511,7 +531,7 @@
     <image:image><image:loc>https://kramer.paris/images/works/jaakko-uljas--showdown--obj-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr01-inst-07-baumann-uljas.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/en/artistes/jurgen-baumann/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/en/artistes/jurgen-baumann/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/jurgen-baumann/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/jurgen-baumann/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/jurgen-baumann/"/>
@@ -523,7 +543,7 @@
     <image:image><image:loc>https://kramer.paris/images/works/jurgen-baumann--karkass--det-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/works/jurgen-baumann--karkass--obj-2.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/en/artistes/karim-hussein/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/en/artistes/karim-hussein/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/karim-hussein/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/karim-hussein/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/karim-hussein/"/>
@@ -531,7 +551,7 @@
     <image:image><image:loc>https://kramer.paris/images/works/karim-hussein--pyramiden-und-katze--obj-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/works/karim-hussein--break-time--obj-1.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/en/artistes/luka-naujoks/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/en/artistes/luka-naujoks/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/luka-naujoks/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/luka-naujoks/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/luka-naujoks/"/>
@@ -541,7 +561,7 @@
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-inst-09-granoth-naujoks-nicole.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-inst-10-granoth-naujoks.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/en/artistes/nanna-kaiser/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/en/artistes/nanna-kaiser/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/nanna-kaiser/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/nanna-kaiser/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/nanna-kaiser/"/>
@@ -552,7 +572,7 @@
     <image:image><image:loc>https://kramer.paris/images/works/nanna-kaiser--ginger--obj-4.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/works/nanna-kaiser--ginger--det-1.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/en/artistes/nicole/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/en/artistes/nicole/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/nicole/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/nicole/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/nicole/"/>
@@ -568,7 +588,7 @@
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-inst-09-granoth-naujoks-nicole.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-inst-16-lee-nicole.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/en/artistes/noemie-ninot/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/en/artistes/noemie-ninot/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/noemie-ninot/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/noemie-ninot/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/noemie-ninot/"/>
@@ -579,7 +599,7 @@
     <image:image><image:loc>https://kramer.paris/images/installation/kr02-inst-02-ninot-belyavskiy.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr02-inst-04-ninot-hall.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/en/artistes/padyn-humble/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/en/artistes/padyn-humble/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/padyn-humble/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/padyn-humble/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/padyn-humble/"/>
@@ -587,14 +607,14 @@
     <image:image><image:loc>https://kramer.paris/images/installation/kr01-inst-01-humble-kighuradze.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/works/padyn-humble--empty-prayers--inst-3.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/en/artistes/pouria-khojastehpay/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/en/artistes/pouria-khojastehpay/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/pouria-khojastehpay/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/pouria-khojastehpay/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/pouria-khojastehpay/"/>
     <image:image><image:loc>https://kramer.paris/images/works/pouria-khojastehpay--sans-titre--obj-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/works/pouria-khojastehpay--sans-titre--obj-2.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/en/artistes/signe-ralkov/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/en/artistes/signe-ralkov/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/signe-ralkov/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/signe-ralkov/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/signe-ralkov/"/>
@@ -605,14 +625,14 @@
     <image:image><image:loc>https://kramer.paris/images/works/signe-ralkov--restoration-film-i--obj-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/works/signe-ralkov--baumann-ralkov-kaiser-inst-2.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/en/artistes/sonny-hall/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/en/artistes/sonny-hall/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/sonny-hall/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/sonny-hall/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/sonny-hall/"/>
     <image:image><image:loc>https://kramer.paris/images/works/sonny-hall--eating-kisses--obj-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/works/sonny-hall--eating-kisses--obj-2.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/en/artistes/tekla-kighuradze/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/en/artistes/tekla-kighuradze/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/tekla-kighuradze/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/tekla-kighuradze/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/tekla-kighuradze/"/>
@@ -624,7 +644,7 @@
     <image:image><image:loc>https://kramer.paris/images/works/tekla-kighuradze--disappear-appear--det-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr01-inst-03-kighuradze-ralkov.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/en/artistes/yury-belyavskiy/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/en/artistes/yury-belyavskiy/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/yury-belyavskiy/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/yury-belyavskiy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/yury-belyavskiy/"/>
@@ -633,7 +653,7 @@
     <image:image><image:loc>https://kramer.paris/images/works/yury-belyavskiy--lift-me--obj-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/works/yury-belyavskiy--lift-me--obj-2.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kramer.paris/en/artistes/yeva-khrapova/</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://kramer.paris/en/artistes/yeva-khrapova/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://kramer.paris/artistes/yeva-khrapova/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kramer.paris/en/artistes/yeva-khrapova/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kramer.paris/artistes/yeva-khrapova/"/>
@@ -643,5 +663,9 @@
     <image:image><image:loc>https://kramer.paris/images/works/yeva-khrapova--peonies-in-large--det-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-inst-02-khrapova-lee-nicole-puget.jpg</image:loc></image:image>
     <image:image><image:loc>https://kramer.paris/images/installation/kr03-inst-04-khrapova-lee-puget.jpg</image:loc></image:image>
+  </url>
+  <url><loc>https://kramer.paris/guides/galeries-independantes-paris/</loc><lastmod>2026-12-17</lastmod>
+  </url>
+  <url><loc>https://kramer.paris/en/guides/independent-galleries-paris/</loc><lastmod>2026-12-17</lastmod>
   </url>
 </urlset>

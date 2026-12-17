@@ -1,27 +1,26 @@
 # Kramer — registre des expositions
 
-> Kramer est une galerie d'art contemporain à Paris (132 Bd de Magenta, 75010, 4e étage),
-> conçue comme un « registre des expositions » auto-institué, sous une forme
-> institutionnelle et administrative. Visites sur rendez-vous et lors
-> des vernissages. Territoire thématique : humains/technologie, humains/nature, diaspora,
-> altérité, classe.
+> Kramer est une galerie d'art contemporain à Paris, 132 Bd de Magenta, 75010 (10e arrondissement),
+> dirigée par Matteo Kramer. Ouverte le 25 juin 2026 avec « La Bride » (KR01). Expositions
+> collectives et personnelles, numérotées au registre (KR01, KR02…). Visites sur rendez-vous.
 
-English version of the site: https://kramer.paris/en/ (home, exhibition register, artist register, one page per show and per artist).
+À propos : https://kramer.paris/a-propos/ · Visite (adresse, métro, rendez-vous) : https://kramer.paris/visite/
+English version of the site: https://kramer.paris/en/ (home, about, visit, exhibition register, artist register, one page per show and per artist).
 Téléphone : +33 7 59 35 95 82.
 
 ## Registre des expositions
 - **KR04 — « Visitors, Cruelty, Personal Hygiene »** — 12 novembre 2026–5 janvier 2027, sur rendez-vous (en cours).
-  Exposition personnelle de Hugo Hectus. 132 Bd de Magenta, 75010 Paris, 4e étage.
+  Exposition personnelle de Hugo Hectus. 132 Bd de Magenta, 75010 Paris.
   Page : https://kramer.paris/expositions/kr04-visitors-cruelty-personal-hygiene/
 - **KR03 — « Magenta Made Me Hardcore »** — 8–30 octobre 2026, sur rendez-vous (terminée).
   Commissariat Kramer & Erratum. Avec Alexis Puget, Caroline Ventura, Enam Granoth, Hyewon Mia Lee,
   Luka Naujoks, Nicole et Yeva Khrapova. Vernissage le jeudi 8 octobre 2026, 18h–21h.
-  132 Bd de Magenta, 75010 Paris, 4e étage.
+  132 Bd de Magenta, 75010 Paris.
   Page : https://kramer.paris/expositions/kr03-magenta-made-me-hardcore/
 - **KR02 — « SELF™ »** — 28 septembre–1er octobre 2026, sur rendez-vous (terminée).
   Commissariat Shelly Lea Reich & Claire Koron Elat (Angels), assistanat curatorial Yäelle Amad. Avec F1LTHY, Kristoffer Borgli,
   Sonny Hall, Pouria Khojastehpay, Noémie Ninot et Yury Belyavskiy.
-  Vernissage le lundi 28 septembre 2026, 18h–21h. 132 Bd de Magenta, 75010 Paris, 4e étage.
+  Vernissage le lundi 28 septembre 2026, 18h–21h. 132 Bd de Magenta, 75010 Paris.
   Page : https://kramer.paris/expositions/kr02-self/
 - **KR01 — « La Bride »** — 25 juin–29 août 2026 (terminée). Dix artistes internationaux :
   texte de l'exposition (français / anglais), vues d'installation, événements.
@@ -80,12 +79,13 @@ Artistes de La Bride (KR01), avec leur page :
 
 Artistes de « SELF™ » (KR02) avec une page (sur six ; F1LTHY et Kristoffer Borgli n'en ont pas encore) :
 - [Noémie Ninot — technique mixte, PLA](https://kramer.paris/artistes/noemie-ninot/) · Paris
-- [Sonny Hall — peinture, dessin](https://kramer.paris/artistes/sonny-hall/) · Weybridge, Surrey
+- [Sonny Hall — peintre et poète ; peinture, dessin](https://kramer.paris/artistes/sonny-hall/) · Weybridge, Surrey
 - [Yury Belyavskiy — sculpture, silicone, acier inoxydable](https://kramer.paris/artistes/yury-belyavskiy/) · Berlin
 - [Pouria Khojastehpay — encre sur coton](https://kramer.paris/artistes/pouria-khojastehpay/)
 
 ## Accès & contact
-- Galerie : 132 Bd de Magenta, 75010 Paris — 4e étage (ascenseur)
+- Galerie : 132 Bd de Magenta, 75010 Paris (métro Gare du Nord / Barbès)
+- Visite : https://kramer.paris/visite/ — les modalités d'accès sont communiquées à la prise de rendez-vous
 - Horaires : sur rendez-vous
 - Instagram : @galeriekramer
 - E-mail : voir la section « L'accès » sur https://kramer.paris/
@@ -95,3 +95,8 @@ Artistes de « SELF™ » (KR02) avec une page (sur six ; F1LTHY et Kristoffer B
 - Page d'accueil (https://kramer.paris/), un registre des expositions et une page par exposition,
   un registre des artistes et une page-registre statique par artiste (canoniques, indexables).
 - Sitemap : https://kramer.paris/sitemap.xml
+
+## Guides
+
+- [Galeries d'art contemporain indépendantes à Paris](https://kramer.paris/guides/galeries-independantes-paris/) : adresses et horaires de douze galeries, relevés le 17 décembre 2026
+- [Independent contemporary art galleries in Paris](https://kramer.paris/en/guides/independent-galleries-paris/) : the same address book in English

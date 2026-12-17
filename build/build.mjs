@@ -19,6 +19,7 @@
      KRAMER_TODAY=2026-10-02 node build/build.mjs
 ============================================================ */
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
+import { GALLERIES, GUIDE_CHECKED } from './guides.mjs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { SHOWS } from './shows.mjs';
@@ -233,7 +234,7 @@ const GALLERY = {
   '@type': 'ArtGallery', '@id': GALLERY_ID, name: 'Kramer', alternateName: 'Kramer Paris', url: `${SITE}/`,   // «Kramer» stays the name everywhere; «Kramer Paris» is only how the Google profile is titled
   image: LOGO, logo: LOGO, description: GALLERY_DESC, telephone: PHONE_TEL,
   address: { '@type': 'PostalAddress', streetAddress: '132 Bd de Magenta', postalCode: '75010', addressLocality: 'Paris', addressCountry: 'FR' },
-  geo: GEO, hasMap: MAP_URL,
+  geo: GEO, hasMap: MAP_URL, isAccessibleForFree: true,   // entry is free (Matteo, 2026-12-17): metadata only, never in the visible text
   sameAs: ['https://www.instagram.com/galeriekramer/', ...(GBP_URL ? [GBP_URL] : [])],
 };
 const GALLERY_EN = { ...GALLERY, description: 'Contemporary art gallery in Paris (10th arrondissement) — exhibition register.' };
@@ -241,7 +242,7 @@ const GAL = () => LG === 'en' ? GALLERY_EN : GALLERY;
 /* the home page adds the two fields only it carries */
 const HOME_GALLERY = {
   ...GALLERY,
-  knowsAbout: ['art contemporain', "galerie d'appartement", 'art et technologie', 'art et nature', 'diaspora', 'altérité', 'classe', 'peinture', 'sculpture', 'photographie', 'dessin', 'gravure', 'installation', 'collage', 'sérigraphie', 'art vidéo'],
+  knowsAbout: ['art contemporain', 'peinture', 'sculpture', 'photographie', 'dessin', 'gravure', 'installation', 'collage', 'sérigraphie', 'art vidéo'],
 };
 const WEBSITE = { '@type': 'WebSite', '@id': WEBSITE_ID, name: 'Kramer', url: `${SITE}/`, inLanguage: 'fr', publisher: { '@id': GALLERY_ID } };
 const IS_PART_OF = { '@type': 'WebSite', '@id': WEBSITE_ID, name: 'Kramer', url: `${SITE}/` };
@@ -434,7 +435,7 @@ const eventNodes = s => (view(s).events || [])
   .flatMap(ev => ev.ld || [])
   .map(n => {
     const o = { ...n };
-    const dflt = { eventStatus: EVENT_STATUS, eventAttendanceMode: ATTENDANCE, image: LOGO, location: gRef, organizer: gRef, superEvent: { '@id': `${showUrl(s)}#exposition` } };
+    const dflt = { eventStatus: EVENT_STATUS, eventAttendanceMode: ATTENDANCE, isAccessibleForFree: true, image: LOGO, location: gRef, organizer: gRef, superEvent: { '@id': `${showUrl(s)}#exposition` } };
     for (const [k, v] of Object.entries(dflt)) if (!(k in o)) o[k] = v;
     return o;
   })
@@ -453,7 +454,7 @@ const exhibitionNode = s => {
   const works = workStubs(s), evs = eventNodes(s);
   return {
     '@type': 'ExhibitionEvent', '@id': `${showUrl(s)}#exposition`, name: s.title, description: s.desc, url: showUrl(s),
-    startDate: s.from, endDate: s.to, eventStatus: EVENT_STATUS, eventAttendanceMode: ATTENDANCE, image: LOGO,
+    startDate: s.from, endDate: s.to, eventStatus: EVENT_STATUS, eventAttendanceMode: ATTENDANCE, isAccessibleForFree: true, image: LOGO,
     location: gRef, organizer: s.org && s.org.length ? [gRef, ...s.org] : gRef,
     ...(works.length ? { workFeatured: works } : {}),
     performer: performers(s),
@@ -480,8 +481,11 @@ function page(a, i) {
   /* --- SEO-derived values (only from on-file data) --- */
   const mediumList = a.medium ? a.medium.split(',').map(s => s.trim()).filter(Boolean) : [];
   const primaryMedium = mediumList[0] || '';
-  const titleMedium = primaryMedium ? ` — ${primaryMedium}` : '';
-  const descMedium = a.medium ? `, ${a.medium.toLowerCase()}` : '';
+  /* role / roleEn: how people search for the artist when that differs from the medium of the
+     work shown here (Sonny Hall: «peintre et poète», from his own bio; Matteo, 2026-12-14) */
+  const role = LG === 'en' ? a.roleEn : a.role;
+  const titleMedium = role ? ` — ${role}` : primaryMedium ? ` — ${primaryMedium}` : '';
+  const descMedium = role ? `, ${role}` : a.medium ? `, ${a.medium.toLowerCase()}` : '';
   const descBased = a.based ? ` (${a.based})` : '';
   const ogDesc = (a.medium ? a.medium + ' · ' : '') + `${latest.title} · Kramer, Paris`;
   /* birth year + place parsed from a.born ("1998, Tel Aviv" | "1999" | "Montana, USA" | "2002") */
@@ -526,7 +530,7 @@ function page(a, i) {
   const person = {
     '@type': 'Person', '@id': personId, name: a.name,
     ...(variants.length ? { alternateName: variants.length === 1 ? variants[0] : variants } : {}),
-    url, jobTitle: T(['Artiste', 'Visual Artist'], UI.jobTitle),
+    url, jobTitle: role ? [...T(['Artiste', 'Visual Artist'], UI.jobTitle), role] : T(['Artiste', 'Visual Artist'], UI.jobTitle),
     ...(heroImg ? { image: heroImg } : {}),
     ...(mediumList.length ? { knowsAbout: mediumList } : {}),
     ...(birthDate ? { birthDate } : {}),
@@ -723,7 +727,8 @@ function showPage(s) {
   const status = stLbl(st0);
   const events = [...(s.events || [])].sort((a, b) => b.day.localeCompare(a.day));
   const views = s.views || [];
-  const metaDesc = s.metaDesc || `« ${s.title} » (${s.code}) — exposition, ${metaDates(s)}${s.cur ? ', commissariat ' + s.cur : ''}. Kramer, galerie d'art contemporain, Paris 10e.`;
+  const free = d => st0 === 'terminée' ? d : d.replace('sur rendez-vous', 'sur rendez-vous, entrée libre').replace('by appointment', 'by appointment, free entry');
+  const metaDesc = free(s.metaDesc || `« ${s.title} » (${s.code}) — exposition, ${metaDates(s)}${s.cur ? ', commissariat ' + s.cur : ''}. Kramer, galerie d'art contemporain, Paris 10e.`);
   const titleTxt = T(`${s.title} — exposition (${s.code}) · Kramer, Paris`, `${s.title} — exhibition (${s.code}) · Kramer, Paris`);
   const ogImage = views.length ? `${SITE}/images/installation/${views[0].f}` : LOGO;
 
@@ -1029,9 +1034,9 @@ function homeEn() {
   const cur = view(CURRENT);
   const lead = { 'en cours': 'Current exhibition', 'à venir': 'Next exhibition', 'terminée': 'Latest exhibition' }[statusOf(CURRENT)];
   const titleTxt = 'Kramer — contemporary art gallery · Paris 10th';
-  const desc = `Kramer — contemporary art gallery, Paris 10th. ${lead}: “${cur.title}” (${cur.code}), ${metaDates(CURRENT)}.`;
+  const desc = `Kramer — contemporary art gallery, Paris 10th, free entry by appointment. ${lead}: “${cur.title}” (${cur.code}), ${metaDates(CURRENT)}.`;
   const ogDesc = `${lead} “${cur.title}” · ${metaDates(CURRENT)} · contemporary art gallery, Paris 10th`;
-  const gallery = { ...GALLERY_EN, knowsAbout: ['contemporary art', 'art and technology', 'art and nature', 'diaspora', 'otherness', 'class', 'painting', 'sculpture', 'photography', 'drawing', 'printmaking', 'installation', 'collage', 'screen printing', 'video art'] };
+  const gallery = { ...GALLERY_EN, knowsAbout: ['contemporary art', 'painting', 'sculpture', 'photography', 'drawing', 'printmaking', 'installation', 'collage', 'screen printing', 'video art'] };
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'WebPage', '@id': url, url, name: titleTxt, description: desc, inLanguage: 'en', isPartOf: IS_PART_OF, about: { '@id': GALLERY_ID } },
     gallery, exhibitionNode(CURRENT), ...eventNodes(CURRENT),
@@ -1085,6 +1090,168 @@ ${showRoster(CURRENT, 'artistes/')}
 }
 
 /* ------------------------------------------------------------
+   /visite/ + /en/visite/ — how to visit: address, metro, by appointment, phone, e-mail,
+   the current (and next) show. Added 2026-12-16 for «horaires kramer» / «galerie sur
+   rendez-vous paris» searches and as the Google profile's appointment link. Same wording
+   as the home page's access section; the form itself stays on the home page (#form-rsvp).
+   No floor, no door code: access details are given when a visit is booked.
+------------------------------------------------------------ */
+const EMAIL_JS = `(function(){
+  var addr='contact'+'@'+'kramer'+String.fromCharCode(46)+'paris';
+  var p=document.getElementById('contact-email-p');
+  if(p)p.innerHTML='<a href="mailto:'+addr+'">'+addr+'</a>';
+})();
+`;
+function visitPage() {
+  const DEPTH = LG === 'en' ? 2 : 1, up = '../'.repeat(DEPTH), homeUp = '../';   // up = the site root (the form lives on the French home), homeUp = this language's home
+  const url = `${SITE}${LP()}/visite/`;
+  const name = T('Visiter la galerie', 'Visit the gallery');
+  const titleTxt = T("Visite sur rendez-vous — Kramer, galerie d'art contemporain, Paris 10e", 'Visits by appointment — Kramer, contemporary art gallery, Paris 10th');
+  const cur = view(CURRENT), lead = T({ 'en cours': 'Exposition en cours', 'à venir': 'Prochaine exposition', 'terminée': 'Dernière exposition' }[statusOf(CURRENT)], { 'en cours': 'Current exhibition', 'à venir': 'Next exhibition', 'terminée': 'Latest exhibition' }[statusOf(CURRENT)]);
+  const desc = T(`Visiter Kramer, galerie d'art contemporain au 132 Bd de Magenta, Paris 10e (métro Gare du Nord / Barbès) : entrée libre, sur rendez-vous. ${lead} : « ${cur.title} », ${metaDates(CURRENT)}.`,
+    `Visiting Kramer, contemporary art gallery at 132 Bd de Magenta, Paris 10th (metro Gare du Nord / Barbès): free entry, by appointment. ${lead}: “${cur.title}”, ${metaDates(CURRENT)}.`);
+  const next = showsAsc.filter(s => s !== CURRENT && statusOf(s) === 'à venir');
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'ContactPage', '@id': url, url, name: titleTxt, description: desc, inLanguage: LG, isPartOf: IS_PART_OF, about: gRef, mainEntity: gRef, breadcrumb: { '@id': `${url}#breadcrumb` } },
+    breadcrumbNode(url, [[T('Accueil', UI.home), `${SITE}${LP()}/`], [name, url]]),
+    GAL(), exhibitionNode(CURRENT), ...eventNodes(CURRENT),
+  ] };
+  const field = (lbl, val) => `<div class="a-field"><span class="a-lbl">${lbl}</span><span class="a-val">${val}</span></div>`;
+  const formHref = `${up}#form-rsvp`;
+  const main = `  <p class="crumb"><a href="${homeUp}">${T('Accueil', UI.home)}</a> › ${name}</p>
+
+  <article>
+  <h1 class="a-name">${name}</h1>
+  <p class="a-ref">${T("Galerie d'art contemporain · Paris 10e · sur rendez-vous", 'Contemporary art gallery · Paris 10th · by appointment')}</p>
+  <div class="a-fields">
+      ${field(T('Adresse', 'Address'), `<a href="${esc(MAP_URL)}" target="_blank" rel="noopener">${esc(NAP_ADDRESS)}</a>`)}
+      ${field(T('Métro', 'Metro'), 'Gare du Nord / Barbès')}
+      ${field(T('Horaires', UI.hours), T('Sur rendez-vous', 'By appointment'))}
+      ${field(T('Téléphone', 'Phone'), `<a href="tel:${PHONE_TEL}">${esc(PHONE_SHOWN)}</a>`)}
+      ${field('E-mail', '<span id="contact-email-p"></span>')}
+      ${field('Instagram', '<a href="https://www.instagram.com/galeriekramer/" target="_blank" rel="noopener">@galeriekramer</a>')}
+  </div>
+
+    <h2 class="s-head">${T('Prendre rendez-vous', 'Booking a visit')}</h2>
+    <div class="prose text-body">
+      ${T(`<p>Les visites se font sur rendez-vous. Écrivez via le <a href="${formHref}">formulaire de contact</a>, par e-mail ou par téléphone. Les modalités d'accès sont communiquées à la prise de rendez-vous.</p>`,
+        `<p>Visits are by appointment. Write through the <a href="${formHref}" hreflang="fr">contact form</a>, by e-mail or by phone. Access details are given when you book.</p>`)}
+    </div>
+
+    <h2 class="s-head">${lead}</h2>
+    <ul class="ev-list">
+${showItem(CURRENT, `${homeUp}expositions/${CURRENT.slug}/`, { artists: true, status: false })}
+    </ul>
+${next.length ? `    <h2 class="s-head">${T('À venir', 'Upcoming')}</h2>
+    <ul class="ev-list">
+${next.map(s => showItem(s, `${homeUp}expositions/${s.slug}/`, { artists: true, status: false })).join('\n')}
+    </ul>
+` : ''}    <p class="reg-more" style="padding:0 10px"><a href="${homeUp}expositions/">${T('Registre des expositions', UI.showRegister)} — ${entriesN(SHOWS.length)} →</a></p>
+  </article>
+  ${pageFoot(DEPTH, 'visite/')}`;
+  return shell({ depth: DEPTH, alt: 'visite/', title: titleTxt, desc, url, ogTitle: `${name} — Kramer`, ogDesc: desc, ogImage: LOGO, ogAlt: GALLERY_ALT, ld, topRight: 'Kramer · Paris', main, script: EMAIL_JS });
+}
+
+/* ------------------------------------------------------------
+   /guides/galeries-independantes-paris/ + /en/guides/independent-galleries-paris/
+   UNLINKED (Matteo, 2026-12-17): no page links here. Sitemap + llms.txt only.
+------------------------------------------------------------ */
+const GUIDE_FR = 'guides/galeries-independantes-paris/', GUIDE_EN = 'en/guides/independent-galleries-paris/';
+function galleriesGuide() {
+  const en = LG === 'en', DEPTH = en ? 3 : 2, path = en ? GUIDE_EN : GUIDE_FR, url = `${SITE}/${path}`;
+  const d = GUIDE_CHECKED.split('-'), dFr = `${+d[2]} décembre ${d[0]}`, dEn = `${+d[2]} December ${d[0]}`;
+  const title = T("Galeries d'art contemporain indépendantes à Paris : adresses et horaires", 'Independent contemporary art galleries in Paris: addresses and hours');
+  const h1 = T("Galeries d'art contemporain indépendantes à Paris", 'Independent contemporary art galleries in Paris');
+  const desc = T(`${GALLERIES.length} galeries d'art contemporain indépendantes à Paris et Romainville : adresses, horaires et sites, relevés le ${dFr}.`,
+    `${GALLERIES.length} independent contemporary art galleries in Paris and Romainville: addresses, opening hours and websites, checked on ${dEn}.`);
+  const host = u => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+  const items = GALLERIES.map(g => {
+    const web = en && g.webEn ? g.webEn : g.web;
+    const links = [`<a href="${esc(web)}" target="_blank" rel="noopener">${esc(host(g.web))}</a>`, g.ig ? `<a href="https://www.instagram.com/${esc(g.ig)}/" target="_blank" rel="noopener">@${esc(g.ig)}</a>` : ''].filter(Boolean).join(' · ');
+    const lines = [esc(en ? g.adrEn : g.adr), esc(en ? g.hEn : g.h), g.x ? esc(en ? g.xEn : g.x) : '', links].filter(Boolean).join('<br>');
+    return `    <h2 class="s-head">${esc(g.n)}</h2>\n    <div class="prose text-body"><p>${lines}</p></div>`;
+  }).join('\n');
+  const listLd = { '@type': 'ItemList', name: h1, numberOfItems: GALLERIES.length, itemListOrder: 'https://schema.org/ItemListOrderAscending',
+    itemListElement: GALLERIES.map((g, i) => ({ '@type': 'ListItem', position: i + 1, item: g.self ? gRef : { '@type': 'ArtGallery', name: g.n, url: g.web, address: en ? g.adrEn : g.adr, ...(g.ig ? { sameAs: [`https://www.instagram.com/${g.ig}/`] } : {}) } })) };
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Article', '@id': url, url, headline: title, description: desc, inLanguage: LG, datePublished: GUIDE_CHECKED, dateModified: GUIDE_CHECKED, author: AUTHOR, publisher: gRef, isPartOf: IS_PART_OF, mainEntity: listLd },
+    GAL(),
+  ] };
+  const headExtra = `<link rel="alternate" hreflang="fr" href="${SITE}/${GUIDE_FR}">\n<link rel="alternate" hreflang="en" href="${SITE}/${GUIDE_EN}">\n<link rel="alternate" hreflang="x-default" href="${SITE}/${GUIDE_FR}">\n`;
+  const main = `  <article>
+  <h1 class="a-name">${h1}</h1>
+  <p class="a-ref">${T(`Carnet d'adresses · relevé le ${dFr}`, `Address book · checked on ${dEn}`)}</p>
+    <div class="prose text-body">
+      ${T(`<p>Ce carnet réunit ${GALLERIES.length} galeries d'art contemporain indépendantes, à Paris et à Romainville. Pour chacune, l'adresse, les horaires et le site, relevés le ${dFr} sur le site de la galerie. Les galeries sont classées par ordre alphabétique. Les horaires changent pendant les montages et les fêtes : vérifiez sur le site de la galerie avant de vous déplacer.</p>`,
+        `<p>This address book lists ${GALLERIES.length} independent contemporary art galleries in Paris and Romainville. Each entry gives the address, opening hours and website, taken from the gallery's own site on ${dEn}. The galleries are in alphabetical order. Hours change during installs and holidays, so check the gallery's site before you go.</p>`)}
+    </div>
+${items}
+    <h2 class="s-head">${T('Sources', 'Sources')}</h2>
+    <div class="prose text-body">
+      ${T(`<p>Adresses et horaires : site de chaque galerie, consulté le ${dFr}. Années de création, et adresse et horaires de Sultana : fiches du <a href="https://www.comitedesgaleriesdart.com" target="_blank" rel="noopener">Comité professionnel des galeries d'art</a>, rédigées par les galeries. Une erreur, une adresse qui a changé : écrivez-nous, la page est corrigée dans la semaine.</p>`,
+        `<p>Addresses and hours: each gallery's own site, read on ${dEn}. Founding years, and Sultana's address and hours: the galleries' pages at the <a href="https://www.comitedesgaleriesdart.com" target="_blank" rel="noopener">Comité professionnel des galeries d'art</a>, which the galleries write themselves. If something here is wrong or has changed, write to us and the page is corrected within the week.</p>`)}
+    </div>
+  </article>
+  ${pageFoot(DEPTH)}`;
+  return shell({ depth: DEPTH, title, desc, url, ogTitle: title, ogDesc: desc, ogImage: LOGO, ogAlt: GALLERY_ALT, ogType: 'article', ld, topRight: 'Kramer · Paris', main, script: '', headExtra });
+}
+
+/* ------------------------------------------------------------
+   /a-propos/ + /en/a-propos/ — a short factual page that search and AI answers can quote:
+   who, where, since when, what has been shown. Every sentence comes from data already on the
+   site (shows.mjs, the ARTISTS register, the legal notice). No themes, no positioning claims.
+------------------------------------------------------------ */
+function aboutPage() {
+  const DEPTH = LG === 'en' ? 2 : 1, homeUp = '../';
+  const url = `${SITE}${LP()}/a-propos/`;
+  const name = T('À propos', 'About');
+  const first = showsAsc[0], last = showsAsc[showsAsc.length - 1];
+  const firstDate = T('25 juin 2026', '25 June 2026');
+  const titleTxt = T("À propos de Kramer — galerie d'art contemporain, Paris 10e", 'About Kramer — contemporary art gallery, Paris 10th');
+  const desc = T(`Kramer est une galerie d'art contemporain au 132 Bd de Magenta, Paris 10e, dirigée par Matteo Kramer. Ouverte le ${firstDate} avec « ${first.title} » (${first.code}). Visites sur rendez-vous.`,
+    `Kramer is a contemporary art gallery at 132 Bd de Magenta, Paris 10th, run by Matteo Kramer. Opened on ${firstDate} with “${first.title}” (${first.code}). Visits by appointment.`);
+  const director = { '@type': 'Person', '@id': `${SITE}/a-propos/#matteo-kramer`, name: 'Matteo Kramer', jobTitle: T('Directeur de la galerie', 'Gallery director'), worksFor: gRef };
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'AboutPage', '@id': url, url, name: titleTxt, description: desc, inLanguage: LG, isPartOf: IS_PART_OF, about: gRef, mainEntity: gRef, breadcrumb: { '@id': `${url}#breadcrumb` } },
+    breadcrumbNode(url, [[T('Accueil', UI.home), `${SITE}${LP()}/`], [name, url]]),
+    { ...GAL(), employee: { '@id': director['@id'] } }, director,
+  ] };
+  const field = (lbl, val) => `<div class="a-field"><span class="a-lbl">${lbl}</span><span class="a-val">${val}</span></div>`;
+  const showLink = s => `<a href="${homeUp}expositions/${s.slug}/">${esc(s.title)}</a>`;
+  const prose = T(`      <p>Kramer est une galerie d'art contemporain située au 132, boulevard de Magenta, dans le 10e arrondissement de Paris. Elle est dirigée par Matteo Kramer.</p>
+      <p>La galerie a ouvert le ${firstDate} avec « ${showLink(first)} » (${first.code}), une exposition collective de ${({ 10: 'dix' })[first.artists.length] || first.artists.length} artistes. Elle présente depuis des expositions collectives et personnelles. Chaque exposition est inscrite au registre sous un numéro, de ${first.code} à ${last.code} à ce jour.</p>
+      <p>Les visites se font sur rendez-vous : voir <a href="${homeUp}visite/">Visiter la galerie</a>.</p>`,
+    `      <p>Kramer is a contemporary art gallery at 132 boulevard de Magenta, in the 10th arrondissement of Paris. It is run by Matteo Kramer.</p>
+      <p>The gallery opened on ${firstDate} with “${showLink(first)}” (${first.code}), a group exhibition of ${({ 10: 'ten' })[first.artists.length] || first.artists.length} artists. Since then it has shown group and solo exhibitions. Each exhibition is entered in the register under a number, from ${first.code} to ${last.code} so far.</p>
+      <p>Visits are by appointment: see <a href="${homeUp}visite/">Visit the gallery</a>.</p>`);
+  const main = `  <p class="crumb"><a href="${homeUp}">${T('Accueil', UI.home)}</a> › ${name}</p>
+
+  <article>
+  <h1 class="a-name">Kramer</h1>
+  <p class="a-ref">${T("Galerie d'art contemporain · Paris 10e", 'Contemporary art gallery · Paris 10th')}</p>
+  <div class="a-fields">
+      ${field(T('Adresse', 'Address'), `<a href="${esc(MAP_URL)}" target="_blank" rel="noopener">${esc(NAP_ADDRESS)}</a>`)}
+      ${field(T('Direction', 'Director'), 'Matteo Kramer')}
+      ${field(T('Ouverture', 'Opened'), firstDate)}
+      ${field(T('Horaires', UI.hours), T('Sur rendez-vous', 'By appointment'))}
+      ${field('Instagram', '<a href="https://www.instagram.com/galeriekramer/" target="_blank" rel="noopener">@galeriekramer</a>')}
+  </div>
+
+    <div class="prose text-body">
+${prose}
+    </div>
+
+    <h2 class="s-head">${T('Registre des expositions', UI.showRegister)} — ${entriesN(SHOWS.length)}</h2>
+    <ul class="ev-list">
+${showsDesc.map(s => showItem(s, `${homeUp}expositions/${s.slug}/`, { artists: true, status: true })).join('\n')}
+    </ul>
+    <p class="reg-more" style="padding:0 10px"><a href="${homeUp}artistes/">${T('Registre des artistes', UI.artistRegister)} — ${entriesN(REG.length)} →</a></p>
+  </article>
+  ${pageFoot(DEPTH, 'a-propos/')}`;
+  return shell({ depth: DEPTH, alt: 'a-propos/', title: titleTxt, desc, url, ogTitle: `${name} — Kramer`, ogDesc: desc, ogImage: LOGO, ogAlt: GALLERY_ALT, ld, topRight: 'Kramer · Paris', main, script: '' });
+}
+
+/* ------------------------------------------------------------
    WRITE THE PAGES
 ------------------------------------------------------------ */
 /* changedPaths tracks which generated files this run actually rewrote content for (not just
@@ -1103,6 +1270,9 @@ const REG = registerRows();
 put('artistes/index.html', artistesIndex(REG));
 for (const s of SHOWS) put(`expositions/${s.slug}/index.html`, showPage(s));
 put('expositions/index.html', expositionsIndex());
+put('visite/index.html', visitPage());
+put('a-propos/index.html', aboutPage());
+put(GUIDE_FR + 'index.html', galleriesGuide());
 
 /* ENGLISH MIRROR — same generators, LG = 'en', written under /en/ */
 LG = 'en';
@@ -1111,15 +1281,18 @@ put('en/artistes/index.html', artistesIndex(REG));
 for (const s of SHOWS) put(`en/expositions/${s.slug}/index.html`, showPage(s));
 put('en/expositions/index.html', expositionsIndex());
 put('en/index.html', homeEn());
+put('en/visite/index.html', visitPage());
+put('en/a-propos/index.html', aboutPage());
+put(GUIDE_EN + 'index.html', galleriesGuide());
 LG = 'fr';
 for (const t of TEXTS) { LG = t.lang; put(textPath(t) + 'index.html', textPage(t)); }
 for (const lang of ['fr', 'en']) if (TEXT_BY_LANG(lang).length) { LG = lang; put((lang === 'en' ? 'en/texts/' : 'textes/') + 'index.html', textsIndex(lang)); }
 LG = 'fr';
 
 /* the two language trees mirror each other: one list of paths, two prefixes */
-const PAIR_PATHS = ['', 'expositions/', ...showsDesc.map(x => `expositions/${x.slug}/`), 'artistes/', ...ARTISTS.map(a => `artistes/${a.slug}/`)];
+const PAIR_PATHS = ['', 'visite/', 'a-propos/', 'expositions/', ...showsDesc.map(x => `expositions/${x.slug}/`), 'artistes/', ...ARTISTS.map(a => `artistes/${a.slug}/`)];
 const textLocs = [...['fr', 'en'].flatMap(l => TEXT_BY_LANG(l).length ? [`${SITE}/${l === 'en' ? 'en/texts/' : 'textes/'}`] : []), ...TEXTS.map(textUrl)];
-const entries = [...PAIR_PATHS.map(p => ({ loc: `${SITE}/${p}`, pair: p })), ...PAIR_PATHS.map(p => ({ loc: `${SITE}/en/${p}`, pair: p })), ...textLocs.map(loc => ({ loc }))];
+const entries = [...PAIR_PATHS.map(p => ({ loc: `${SITE}/${p}`, pair: p })), ...PAIR_PATHS.map(p => ({ loc: `${SITE}/en/${p}`, pair: p })), ...textLocs.map(loc => ({ loc })), { loc: `${SITE}/${GUIDE_FR}` }, { loc: `${SITE}/${GUIDE_EN}` }];
 const urls = entries.map(e => e.loc);
 /* image sitemap: the pictures a page shows, so image search can tie an artist's name to their work */
 const imagesFor = p => {
@@ -1141,7 +1314,7 @@ const swap = (src, re, txt, what) => { if (!re.test(src)) throw new Error(`index
 
 /* meta descriptions: gallery + the show the page is about */
 const lead = { 'en cours': 'Exposition en cours', 'à venir': 'Prochaine exposition', 'terminée': 'Dernière exposition' }[statusOf(CURRENT)];
-const homeDesc = `Kramer — galerie d'art contemporain, Paris 10e. ${lead} : « ${CURRENT.title} » (${CURRENT.code}), ${metaDates(CURRENT)}.`;
+const homeDesc = `Kramer — galerie d'art contemporain, Paris 10e, entrée libre sur rendez-vous. ${lead} : « ${CURRENT.title} » (${CURRENT.code}), ${metaDates(CURRENT)}.`;
 const homeOg = `${lead} « ${CURRENT.title} » · ${metaDates(CURRENT)} · galerie d'art contemporain, Paris 10e`;
 home = swap(home, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(homeDesc)}">`, 'meta description');
 home = swap(home, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(homeOg)}">`, 'og:description');
